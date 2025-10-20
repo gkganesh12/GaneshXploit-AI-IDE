@@ -1,0 +1,76 @@
+version: '3.8'
+
+services:
+  # PostgreSQL Database
+  postgres:
+    image: postgres:15
+    container_name: ganeshxploit-db
+    environment:
+      POSTGRES_DB: ganeshxploit_ide
+      POSTGRES_USER: ganesh
+      POSTGRES_PASSWORD: ganesh123
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./backend/prisma/init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - ganeshxploit-network
+
+  # Redis for caching and sessions
+  redis:
+    image: redis:7-alpine
+    container_name: ganeshxploit-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - ganeshxploit-network
+
+  # Code execution sandbox (Docker-in-Docker)
+  code-runner:
+    image: docker:24-dind
+    container_name: ganeshxploit-runner
+    privileged: true
+    ports:
+      - "2376:2376"
+    environment:
+      DOCKER_TLS_CERTDIR: /certs
+    volumes:
+      - docker_certs:/certs/client
+      - docker_data:/var/lib/docker
+      - ./backend/docker/sandbox:/sandbox
+    networks:
+      - ganeshxploit-network
+
+  # Ollama for local AI (optional)
+  ollama:
+    image: ollama/ollama:latest
+    container_name: ganeshxploit-ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    networks:
+      - ganeshxploit-network
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    # Uncomment if you have NVIDIA GPU
+    # runtime: nvidia
+
+volumes:
+  postgres_data:
+  redis_data:
+  docker_certs:
+  docker_data:
+  ollama_data:
+
+networks:
+  ganeshxploit-network:
+    driver: bridge

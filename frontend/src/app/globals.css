@@ -1,0 +1,223 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+    --primary: 221.2 83.2% 53.3%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 210 40% 96%;
+    --secondary-foreground: 222.2 84% 4.9%;
+    --muted: 210 40% 96%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+    --accent: 210 40% 96%;
+    --accent-foreground: 222.2 84% 4.9%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 221.2 83.2% 53.3%;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 217.2 91.2% 59.8%;
+    --primary-foreground: 222.2 84% 4.9%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 224.3 76.3% 94.1%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+/* Monaco Editor Styles */
+.monaco-editor {
+  @apply rounded-md;
+}
+
+.monaco-editor .margin {
+  @apply bg-muted/50;
+}
+
+.monaco-editor .current-line {
+  @apply bg-accent/20;
+}
+
+/* Custom Scrollbar */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  @apply bg-muted/20 rounded-md;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  @apply bg-muted-foreground/30 rounded-md hover:bg-muted-foreground/50;
+}
+
+/* File Tree Styles */
+.file-tree-item {
+  @apply flex items-center gap-2 px-2 py-1 rounded-md cursor-pointer hover:bg-accent/50 transition-colors;
+}
+
+.file-tree-item.active {
+  @apply bg-accent text-accent-foreground;
+}
+
+.file-tree-item.modified {
+  @apply text-yellow-600 dark:text-yellow-400;
+}
+
+.file-tree-item.added {
+  @apply text-green-600 dark:text-green-400;
+}
+
+.file-tree-item.deleted {
+  @apply text-red-600 dark:text-red-400;
+}
+
+/* Terminal Styles */
+.terminal {
+  @apply bg-background text-foreground font-mono text-sm;
+}
+
+.terminal .xterm-viewport {
+  @apply custom-scrollbar;
+}
+
+/* AI Chat Styles */
+.ai-message {
+  @apply p-3 rounded-lg mb-3 animate-fade-in;
+}
+
+.ai-message.user {
+  @apply bg-primary text-primary-foreground ml-8;
+}
+
+.ai-message.assistant {
+  @apply bg-muted text-muted-foreground mr-8;
+}
+
+.ai-message.system {
+  @apply bg-accent text-accent-foreground text-center text-sm;
+}
+
+/* Code Completion Popup */
+.completion-popup {
+  @apply bg-popover text-popover-foreground border border-border rounded-md shadow-lg z-50;
+}
+
+.completion-item {
+  @apply px-3 py-2 cursor-pointer hover:bg-accent hover:text-accent-foreground;
+}
+
+.completion-item.selected {
+  @apply bg-accent text-accent-foreground;
+}
+
+/* Collaboration Cursors */
+.collaboration-cursor {
+  @apply absolute w-0.5 h-5 pointer-events-none z-10;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
+
+.collaboration-label {
+  @apply absolute -top-6 left-0 px-2 py-1 text-xs text-white rounded-md pointer-events-none z-10;
+  font-size: 10px;
+}
+
+/* Loading Animations */
+.loading-dots {
+  @apply inline-flex gap-1;
+}
+
+.loading-dots span {
+  @apply w-1 h-1 bg-current rounded-full animate-pulse;
+  animation-delay: calc(var(--i) * 0.2s);
+}
+
+/* Syntax Highlighting Enhancements */
+.monaco-editor .token.comment {
+  @apply text-muted-foreground italic;
+}
+
+.monaco-editor .token.string {
+  @apply text-green-600 dark:text-green-400;
+}
+
+.monaco-editor .token.keyword {
+  @apply text-blue-600 dark:text-blue-400 font-semibold;
+}
+
+.monaco-editor .token.number {
+  @apply text-orange-600 dark:text-orange-400;
+}
+
+.monaco-editor .token.function {
+  @apply text-purple-600 dark:text-purple-400;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .ide-layout {
+    @apply flex-col;
+  }
+  
+  .sidebar {
+    @apply w-full h-auto;
+  }
+  
+  .editor-panel {
+    @apply w-full;
+  }
+}
+
+/* Accessibility */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Focus styles for keyboard navigation */
+.focus-visible {
+  @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+}
